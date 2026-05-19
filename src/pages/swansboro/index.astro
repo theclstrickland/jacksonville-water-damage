@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+
+const slug = Astro.url.pathname.replace(/\//g, '');
+const location = site.locations.find(l => l.slug === slug);
+if (!location) throw new Error(`Location not found: ${slug}`);
+---
+<Base title={`Water Damage Restoration in ${location.name}, ${site.state} | ${site.name}`} description={`24/7 emergency water damage restoration in ${location.name}, ${site.state}. Fast response, insurance claims help. Call ${site.phone}.`}>
+  <section class="location-hero"><div class="container"><h1>Water Damage Restoration in {location.name}, {site.state}</h1><p>24/7 emergency water extraction, drying, and restoration in {location.name} and {location.county} County.</p></div></section>
+  <section class="section"><div class="container service-content">
+    <p>{location.description}</p>
+    <h2>Emergency Services in {location.name}</h2>
+    <div class="grid-3" style="margin-top:16px;">
+      {site.services.map(s => (
+        <a href={`/${s.slug}/`} class="card" style="text-decoration:none;">
+          <div class="card-icon">{s.icon}</div>
+          <h3>{s.name}</h3>
+          <p>{s.short}</p>
+        </a>
+      ))}
+    </div>
+    <h2>Other Areas We Serve</h2>
+    <div class="grid-4" style="margin-top:16px;">
+      {site.locations.filter(l => l.slug !== slug).map(l => (
+        <a href={`/${l.slug}/`} class="card" style="text-decoration:none;text-align:center;">
+          <h3>📍 {l.name}</h3>
+          <p>{l.county} County</p>
+        </a>
+      ))}
+    </div>
+    <h2>Frequently Asked Questions</h2>
+    {site.faqs.slice(0, 4).map(f => (
+      <div class="faq-item">
+        <h3 class="faq-question">{f.question.replace('Jacksonville', location.name)}</h3>
+        <p class="faq-answer">{f.answer}</p>
+      </div>
+    ))}
+    <div style="text-align:center;margin-top:40px;">
+      <a href={`tel:${site.phoneTel}`} class="btn btn-urgent">🚨 Call {site.phone} — 24/7 Emergency</a>
+    </div>
+  </div></section>
+</Base>

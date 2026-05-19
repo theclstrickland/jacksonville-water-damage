@@ -1,0 +1,153 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: site.faqs.map(f => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
+---
+<Base title={`${site.name} | 24/7 Emergency Water Damage Restoration in ${site.city}, ${site.state}`} schema={faqSchema}>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero-badge">🚨 24/7 EMERGENCY RESPONSE</span>
+      <h1>Water Damage Restoration in {site.city}, {site.state}</h1>
+      <p>Fast water extraction, structural drying, mold prevention, and full property restoration. We respond within 60 minutes and work directly with your insurance company.</p>
+      <div class="hero-phone">
+        <a href={`tel:${site.phoneTel}`}>{site.phone}</a>
+      </div>
+      <div class="hero-btns">
+        <a href={`tel:${site.phoneTel}`} class="btn btn-urgent">🚨 Emergency? Call Now</a>
+        <a href="/contact/" class="btn btn-outline">Request Assessment</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-bar">
+    <div class="container">
+      <div class="trust-items">
+        <div class="trust-item"><strong>60 Min</strong>Response Time</div>
+        <div class="trust-item"><strong>24/7</strong>Emergency Service</div>
+        <div class="trust-item"><strong>IICRC</strong>Certified Technicians</div>
+        <div class="trust-item"><strong>Direct</strong>Insurance Billing</div>
+        <div class="trust-item"><strong>Free</strong>Damage Assessment</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container text-center">
+      <h2 class="section-title">Water Damage Restoration Services</h2>
+      <p class="section-subtitle">Complete emergency restoration for residential and commercial properties across {site.county} County.</p>
+      <div class="grid-3">
+        {site.services.map(s => (
+          <a href={`/${s.slug}/`} class="card" style="text-decoration:none;">
+            <div class="card-icon">{s.icon}</div>
+            <h3>{s.name}</h3>
+            <p>{s.short}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container" style="max-width:800px;">
+      <h2 class="section-title text-center">Our Restoration Process</h2>
+      <p class="section-subtitle text-center">We follow a proven process to restore your property quickly and thoroughly.</p>
+      <div style="margin-top:32px;">
+        <div class="process-step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Emergency Contact &amp; Dispatch</h3>
+            <p>Call us 24/7 at {site.phone}. We dispatch a restoration team within 60 minutes, day or night. We'll walk you through immediate safety steps while our crew is en route.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Assessment &amp; Documentation</h3>
+            <p>We assess the damage using thermal imaging and moisture meters, create a complete moisture map, and document everything for your insurance claim.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Water Extraction &amp; Removal</h3>
+            <p>Truck-mounted extraction units remove hundreds of gallons per hour. We remove all standing water and begin pulling moisture from carpets, padding, and structural materials.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>Drying &amp; Dehumidification</h3>
+            <p>Industrial air movers and commercial dehumidifiers run 24/7 until your property reaches pre-loss moisture levels. We monitor daily and adjust equipment placement for optimal drying.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-number">5</div>
+          <div class="step-content">
+            <h3>Cleaning &amp; Sanitization</h3>
+            <p>Antimicrobial treatment prevents mold growth. We clean, sanitize, and deodorize all affected surfaces. HEPA air filtration removes airborne contaminants.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-number">6</div>
+          <div class="step-content">
+            <h3>Restoration &amp; Rebuild</h3>
+            <p>We handle everything from drywall replacement and painting to flooring and trim work. Your property is restored to pre-damage condition. We bill your insurance directly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container text-center">
+      <h2 class="section-title">Service Areas in {site.county} County</h2>
+      <p class="section-subtitle">24/7 emergency water damage restoration throughout coastal {site.stateFullName}.</p>
+      <div class="grid-4">
+        {site.locations.map(l => (
+          <a href={`/${l.slug}/`} class="card" style="text-decoration:none;text-align:center;">
+            <h3>📍 {l.name}</h3>
+            <p>{l.county} County</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container" style="max-width:800px;">
+      <h2 class="section-title text-center">Insurance Claims Assistance</h2>
+      <div style="margin-top:24px;">
+        <p style="color:var(--color-text-light);margin-bottom:16px;">Dealing with insurance after water damage is stressful. We handle the entire claims process for you, including damage documentation with photos and moisture readings, detailed scope of work and cost estimates, direct communication with your insurance adjuster, supplemental claims for additional discovered damage, and direct billing to your insurance company.</p>
+        <p style="color:var(--color-text-light);margin-bottom:16px;">Most homeowner policies cover water damage from sudden events like burst pipes, appliance failures, and roof leaks. Flood damage from rising water requires a separate flood insurance policy. We work with all major insurance carriers and can help you understand your coverage.</p>
+        <div style="text-align:center;margin-top:24px;">
+          <a href={`tel:${site.phoneTel}`} class="btn btn-primary">📞 Call for Free Assessment — {site.phone}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:800px;">
+      <h2 class="section-title text-center">Frequently Asked Questions</h2>
+      <div style="margin-top:32px;">
+        {site.faqs.map(f => (
+          <div class="faq-item">
+            <h3 class="faq-question">{f.question}</h3>
+            <p class="faq-answer">{f.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</Base>

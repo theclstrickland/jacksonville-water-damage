@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+---
+<Base title={`About ${site.name} | Water Damage Restoration ${site.city}, ${site.state}`} description={`About ${site.name} — 24/7 emergency water damage restoration serving ${site.city}, ${site.state} and ${site.county} County.`}>
+  <section class="service-hero"><div class="container"><h1>About {site.name}</h1><p>24/7 emergency water damage restoration serving {site.city} and coastal {site.stateFullName}.</p></div></section>
+  <section class="section"><div class="container service-content">
+    <h2>Coastal North Carolina's Emergency Restoration Team</h2>
+    <p>{site.name} provides 24/7 emergency water damage restoration to homeowners and businesses throughout {site.city}, {site.state} and {site.county} County. We specialize in water extraction, structural drying, mold remediation, sewage cleanup, and storm damage restoration.</p>
+    <p>Living on the North Carolina coast means dealing with the reality of hurricanes, tropical storms, flooding, and the day-to-day water emergencies that come with aging plumbing and infrastructure. When water damage strikes, every minute counts. That's why we maintain fully-equipped response trucks and trained technicians ready to deploy within 60 minutes, any time of day or night.</p>
+    <h2>Serving Military Families</h2>
+    <p>With Camp Lejeune at the center of our service area, we serve many military families who need fast, reliable restoration services. We understand the unique challenges of military housing and work efficiently to minimize disruption to your family.</p>
+    <h2>Insurance Claims Experts</h2>
+    <p>We work directly with all major insurance carriers, handling documentation, communication with adjusters, and direct billing. Our goal is to make the restoration process as stress-free as possible while ensuring you receive the full coverage you're entitled to.</p>
+    <h2>Contact Us</h2>
+    <p>For emergencies, call <a href={`tel:${site.phoneTel}`}>{site.phone}</a> any time, 24/7. For non-emergency inquiries, <a href="/contact/">request an assessment online</a>.</p>
+  </div></section>
+</Base>
